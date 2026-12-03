@@ -96,10 +96,10 @@ export function PublishPanel({ accommodation: a }: { accommodation: Accommodatio
       {(a.status === "active" || a.status === "paused") && (
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-sm">
-            {a.status === "active" ? "Live for distribution partners." : "Paused — hidden from distribution partners."}
+            {a.status === "active" ? "Live for clippers." : "Paused — hidden from clippers."}
           </p>
           {a.status === "active" ? (
-            <ConfirmAction title="Pause this stay?" description="It will be hidden from Distribution Partners and existing tracking links will stop earning commission until you reactivate it."
+            <ConfirmAction title="Pause this stay?" description="It will be hidden from Clippers and existing tracking links will stop earning commission until you reactivate it."
               confirmLabel="Pause stay" onConfirm={() => setStatus.mutate("paused")}
               trigger={<Button variant="outline" disabled={setStatus.isPending}>Pause</Button>} />
           ) : (

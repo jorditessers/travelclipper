@@ -116,7 +116,7 @@ function Page() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Distribution" title="Discover stays" description="Commissionable stays you can promote under your own brand. You earn on every confirmed booking you generate." />
+      <PageHeader eyebrow="Clipper" title="Discover stays" description="Commissionable stays you can promote under your own brand. You earn on every confirmed booking you generate." />
       <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block">{filters}</aside>
         <div className="min-w-0 space-y-5">

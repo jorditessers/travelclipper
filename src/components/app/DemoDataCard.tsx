@@ -28,7 +28,7 @@ export function DemoDataCard() {
       <div>
         <h3 className="font-display text-xl">Demo data</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          12 active stays, 2 accommodation partners and 6 distribution partners on @demo.local. Seeding is safe to repeat; every row is marked as demo.
+          12 active stays, 2 accommodation partners and 6 clippers on @demo.local. Seeding is safe to repeat; every row is marked as demo.
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

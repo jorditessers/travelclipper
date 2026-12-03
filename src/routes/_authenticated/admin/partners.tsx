@@ -13,10 +13,10 @@ import { isLocalDemo } from "@/integrations/demo-backend/mode";
 export const Route = createFileRoute("/_authenticated/admin/partners")({
   head: () => ({
     meta: [
-      { title: "Distribution Partners — Holiday Clippers admin" },
-      { name: "description", content: "Distribution Partners and their performance." },
-      { property: "og:title", content: "Distribution Partners — Holiday Clippers admin" },
-      { property: "og:description", content: "Distribution Partners and their performance." },
+      { title: "Clippers — Holiday Clippers admin" },
+      { name: "description", content: "Clippers and their performance." },
+      { property: "og:title", content: "Clippers — Holiday Clippers admin" },
+      { property: "og:description", content: "Clippers and their performance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -33,11 +33,11 @@ function Page() {
   });
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Admin" title="Distribution Partners" description="Links, unique clicks and confirmed bookings per partner, all time."
+      <PageHeader eyebrow="Admin" title="Clippers" description="Links, unique clicks and confirmed bookings per partner, all time."
         actions={<ExcludeDemoToggle value={exclude} onChange={setExclude} />} />
       {q.isLoading ? <Skeleton className="h-72" />
         : q.error ? <EmptyState icon={Megaphone} title="Couldn't load partners" description="We couldn't load this right now. Check your connection and try again." action={<Button variant="outline" onClick={() => q.refetch()}>Retry</Button>} />
-        : !q.data!.length ? <EmptyState icon={Megaphone} title="No Distribution Partners yet" description="Partners appear here once they finish onboarding." action={exclude ? <Button variant="outline" onClick={() => setExclude(false)}>Include demo data</Button> : undefined} />
+        : !q.data!.length ? <EmptyState icon={Megaphone} title="No Clippers yet" description="Partners appear here once they finish onboarding." action={exclude ? <Button variant="outline" onClick={() => setExclude(false)}>Include demo data</Button> : undefined} />
         : (
           <DataTable columns={["Partner", "Reach", "Joined", "Links", "Unique clicks", "Bookings", "Booking value", "Earned"]}
             rows={q.data!.map((p) => [

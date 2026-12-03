@@ -85,7 +85,7 @@ export function RegisterBookingDialog({ trigger }: { trigger: ReactNode }) {
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-display text-2xl font-normal">Register attributed booking</DialogTitle>
-          <DialogDescription>For a booking a Distribution Partner generated, e.g. by email or phone. It's confirmed right away.</DialogDescription>
+          <DialogDescription>For a booking a Clipper generated, e.g. by email or phone. It's confirmed right away.</DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); m.mutate(); }}>
           <Field label="Stay">
@@ -108,7 +108,7 @@ export function RegisterBookingDialog({ trigger }: { trigger: ReactNode }) {
                 lookup.isLoading ? <p className="text-sm text-muted-foreground">Checking…</p>
                 : lookup.data ? (
                   <div className="rounded-2xl border border-moss/30 bg-moss/5 p-3 text-sm">
-                    <p className="font-medium">{lookup.data.profile?.brand_name ?? "Distribution Partner"}</p>
+                    <p className="font-medium">{lookup.data.profile?.brand_name ?? "Clipper"}</p>
                     <p className="text-muted-foreground">{lookup.data.profile ? distributionTypeLabel(lookup.data.profile.distribution_type) : ""}{lookup.data.label ? ` · ${lookup.data.label}` : ""}</p>
                   </div>
                 ) : <p className="text-sm text-destructive">This code doesn't belong to this stay.</p>

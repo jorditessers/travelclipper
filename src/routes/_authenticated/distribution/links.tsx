@@ -53,7 +53,7 @@ function Page() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Distribution" title="Links" description="Tracking links you created. Clicks are unique visitors, bots excluded." />
+      <PageHeader eyebrow="Clipper" title="Links" description="Tracking links you created. Clicks are unique visitors, bots excluded." />
       {q.isLoading ? <div className="space-y-3"><Skeleton className="h-12" /><Skeleton className="h-64" /></div>
         : q.error ? <EmptyState icon={Link2} title="Couldn't load your links" description="We couldn't load this right now. Check your connection and try again."
             action={<Button variant="outline" onClick={() => q.refetch()}>Retry</Button>} />

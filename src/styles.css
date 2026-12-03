@@ -63,6 +63,7 @@
   --color-moss: var(--moss);
   --color-sage: var(--sage);
   --color-clay: var(--clay);
+  --color-coral: var(--coral);
   --color-mist: var(--mist);
   --color-glass: var(--glass);
   --color-glass-border: var(--glass-border);
@@ -80,6 +81,7 @@
   --moss: oklch(0.48 0.07 155);
   --sage: oklch(0.66 0.04 155);
   --clay: oklch(0.58 0.11 45);
+  --coral: oklch(0.62 0.16 38);
   --mist: oklch(0.915 0.02 85);
   --glass: oklch(1 0 0 / 0.45);
   --glass-border: oklch(1 0 0 / 0.6);

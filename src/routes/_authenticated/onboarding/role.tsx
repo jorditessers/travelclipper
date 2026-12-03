@@ -35,12 +35,12 @@ const OPTIONS: { value: PartnerRole; title: string; body: string; icon: typeof B
   {
     value: "accommodation_partner",
     title: "I'm an Accommodation Partner",
-    body: "I want to make my accommodation available to new distribution partners and pay for results.",
+    body: "I want to make my accommodation available to new clippers and pay for results.",
     icon: Building2,
   },
   {
     value: "distribution_partner",
-    title: "I'm a Distribution Partner",
+    title: "I'm a Clipper",
     body: "I want to discover and promote exceptional stays and earn from bookings I generate.",
     icon: Compass,
   },

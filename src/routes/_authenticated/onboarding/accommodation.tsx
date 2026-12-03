@@ -19,9 +19,9 @@ export const Route = createFileRoute("/_authenticated/onboarding/accommodation")
   head: () => ({
     meta: [
       { title: "Set up your accommodation account — Holiday Clippers" },
-      { name: "description", content: "A few short steps to start reaching distribution partners." },
+      { name: "description", content: "A few short steps to start reaching clippers." },
       { property: "og:title", content: "Set up your accommodation account — Holiday Clippers" },
-      { property: "og:description", content: "A few short steps to start reaching distribution partners." },
+      { property: "og:description", content: "A few short steps to start reaching clippers." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -251,7 +251,7 @@ function Page() {
               <label className="flex items-start gap-3 text-sm text-ink/80">
                 <input type="checkbox" className="mt-1 accent-moss" checked={f.terms} onChange={(e) => set("terms", e.target.checked)} />
                 <span>
-                  I agree to pay the commission I set on bookings attributed to a Distribution Partner through the platform.{" "}
+                  I agree to pay the commission I set on bookings attributed to a Clipper through the platform.{" "}
                   <Link to="/terms" target="_blank" className="underline underline-offset-2 hover:text-moss">Read the terms</Link>
                 </span>
               </label>

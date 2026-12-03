@@ -159,7 +159,7 @@ function Page() {
 
   return (
     <div className="mx-auto max-w-3xl fade-up">
-      <Eyebrow>Distribution Partner · Step {step + 1} of 3</Eyebrow>
+      <Eyebrow>Clipper · Step {step + 1} of 3</Eyebrow>
       <ol className="mt-4 grid grid-cols-3 gap-2" aria-label="Progress">
         {STEPS.map((s, i) => (
           <li key={s}>

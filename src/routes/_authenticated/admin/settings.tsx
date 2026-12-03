@@ -55,7 +55,7 @@ function PartnerShareCard() {
     <Card className="space-y-4">
       <div>
         <h3 className="font-display text-xl">Partner share of the commission pool</h3>
-        <p className="mt-1 text-sm text-muted-foreground">Share of each pool that goes to the Distribution Partner; the rest is the platform fee. Applies only to bookings confirmed from now on — existing bookings keep their snapshot.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Share of each pool that goes to the Clipper; the rest is the platform fee. Applies only to bookings confirmed from now on — existing bookings keep their snapshot.</p>
       </div>
       {q.isLoading ? <Skeleton className="h-16" /> : q.error ? (
         <p className="text-sm text-muted-foreground">We couldn't load the current setting. <button className="underline" onClick={() => q.refetch()}>Try again</button></p>
@@ -93,7 +93,7 @@ function DemoModeCard() {
     <Card className="space-y-4">
       <div>
         <h3 className="font-display text-xl">Demo mode</h3>
-        <p className="mt-1 text-sm text-muted-foreground">Shows "View demo as Accommodation Partner / Distribution Partner" on the login page. Demo sessions are read-only, see only demo data and include a guided tour. Requires seeded demo data. The change is logged.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Shows "View demo as Accommodation Partner / Clipper" on the login page. Demo sessions are read-only, see only demo data and include a guided tour. Requires seeded demo data. The change is logged.</p>
       </div>
       {q.isLoading ? <Skeleton className="h-10" /> : q.error ? (
         <p className="text-sm text-muted-foreground">We couldn't load this setting. <button className="underline" onClick={() => q.refetch()}>Try again</button></p>

@@ -41,7 +41,7 @@ function DemoEntry() {
           {busy === "accommodation" ? "Opening demo…" : "View demo as Accommodation Partner"}
         </Button>
         <Button variant="outline" className="w-full" disabled={!!busy} onClick={() => start("distribution")}>
-          {busy === "distribution" ? "Opening demo…" : "View demo as Distribution Partner"}
+          {busy === "distribution" ? "Opening demo…" : "View demo as Clipper"}
         </Button>
         {local && (
           <Button variant="outline" className="w-full" disabled={!!busy} onClick={() => start("admin")}>
@@ -156,7 +156,7 @@ function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream text-ink">
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-cream text-ink">
       <div className="mx-auto w-full max-w-6xl px-6 py-6">
         <Brand />
       </div>
@@ -169,7 +169,7 @@ function AuthPage() {
               {role === "accommodation_partner"
                 ? "Accommodation partner"
                 : role === "distribution_partner"
-                  ? "Distribution partner"
+                  ? "Clipper"
                   : "Partner access"}
             </Eyebrow>
             <h1 className="mt-3 font-display text-3xl">

@@ -110,7 +110,7 @@ export function CommissionSettings({ accommodationId }: { accommodationId: strin
           <div>
             <h2 className="font-display text-2xl">Set your distribution commission</h2>
             <p className="mt-1.5 max-w-[56ch] text-sm text-muted-foreground">
-              This is the total commission you make available when a Distribution Partner generates a confirmed booking.
+              This is the total commission you make available when a Clipper generates a confirmed booking.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -172,7 +172,7 @@ export function CommissionSettings({ accommodationId }: { accommodationId: strin
         <dl className="divide-y divide-border text-sm">
           <Row k="Booking value" v={eur(value)} />
           <Row k={`Commission pool (${p}%)`} v={eur(pool)} />
-          <Row k="Distribution Partner earns" v={eur(partner)} strong />
+          <Row k="Clipper earns" v={eur(partner)} strong />
           <Row k="Platform fee" v={eur(fee)} />
           <Row k="You receive" v={eur(value - pool)} strong />
         </dl>

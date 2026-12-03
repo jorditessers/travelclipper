@@ -46,8 +46,8 @@ const STEPS = {
     ],
   },
   partners: {
-    title: "For creators and travel advisors",
-    cta: { label: "Join as a partner", role: "distribution_partner" as const },
+    title: "For clippers (creators and travel advisors)",
+    cta: { label: "Become a Clipper", role: "distribution_partner" as const },
     steps: [
       ["Pick stays you love", "Browse independent stays and see exactly what you earn on each one."],
       ["Share your link", "Get a personal tracking link and code, and share it on Instagram, in your newsletter, blog or with your clients."],

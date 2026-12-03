@@ -57,7 +57,7 @@ function Page() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Supply" title="Accommodations" description="Your stays, their status and what's left before distribution partners can promote them." actions={addBtn} />
+      <PageHeader eyebrow="Supply" title="Accommodations" description="Your stays, their status and what's left before clippers can promote them." actions={addBtn} />
 
       {q.isLoading && <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-28" />)}</div>}
       {q.error && (
@@ -65,7 +65,7 @@ function Page() {
           action={<Button variant="outline" onClick={() => q.refetch()}>Retry</Button>} />
       )}
       {q.data && q.data.length === 0 && (
-        <EmptyState icon={Building2} title="Your distribution network starts with your first stay." description="Add a stay, set your commission and upload content so Distribution Partners can promote it." action={addBtn} />
+        <EmptyState icon={Building2} title="Your distribution network starts with your first stay." description="Add a stay, set your commission and upload content so Clippers can promote it." action={addBtn} />
       )}
       {q.data && q.data.length > 0 && (
         <ul className="space-y-3">

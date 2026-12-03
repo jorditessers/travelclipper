@@ -17,7 +17,7 @@ export const FAQ: FaqGroup[] = [
       {
         q: "Who is it for?",
         a: [
-          "Holiday Clippers is for business users only: accommodation owners and managers, and professional distribution partners such as creators, travel advisors, agencies and publishers.",
+          "Holiday Clippers is for business users only: accommodation owners and managers, and professional clippers such as creators, travel advisors, agencies and publishers.",
           "Travellers don't use Holiday Clippers directly. They book with the accommodation itself.",
         ],
       },
@@ -76,7 +76,7 @@ export const FAQ: FaqGroup[] = [
   },
   {
     id: "partners",
-    title: "For creators and travel advisors",
+    title: "For clippers (creators and travel advisors)",
     items: [
       {
         q: "How do I earn?",
