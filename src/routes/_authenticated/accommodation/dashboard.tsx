@@ -22,9 +22,9 @@ export const Route = createFileRoute("/_authenticated/accommodation/dashboard")(
   head: () => ({
     meta: [
       { title: "Dashboard — Holiday Clippers" },
-      { name: "description", content: "How Distribution Partners engage with your stays." },
+      { name: "description", content: "How Clippers engage with your stays." },
       { property: "og:title", content: "Dashboard — Holiday Clippers" },
-      { property: "og:description", content: "How Distribution Partners engage with your stays." },
+      { property: "og:description", content: "How Clippers engage with your stays." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_authenticated/accommodation/dashboard")(
 
 const REACH_LABEL: Record<string, string> = { lt_1k: "<1k", "1k_10k": "1k–10k", "10k_50k": "10k–50k", "50k_250k": "50k–250k", "250k_plus": "250k+" };
 const aType = (t: DistributionType | null) => {
-  const l = t ? distributionTypeLabel(t) : "Distribution Partner";
+  const l = t ? distributionTypeLabel(t) : "Clipper";
   return `${/^[AEIOU]/i.test(l) ? "An" : "A"} ${l}`;
 };
 const ago = (iso: string) => {
@@ -88,7 +88,7 @@ function Page() {
 
   return (
     <div className="space-y-10">
-      <PageHeader eyebrow="Accommodation" title="Dashboard" description="How Distribution Partners engage with your stays."
+      <PageHeader eyebrow="Accommodation" title="Dashboard" description="How Clippers engage with your stays."
         actions={
           <div className="flex rounded-full border border-border p-1" role="tablist" aria-label="Period">
             {PERIODS.map((p) => (
@@ -111,7 +111,7 @@ function Page() {
             <Card className="flex flex-wrap items-center justify-between gap-4 border-clay/30 bg-clay/5">
               <div>
                 <p className="font-display text-xl">{kpis.data!.pending_reviews} {Number(kpis.data!.pending_reviews) === 1 ? "booking needs" : "bookings need"} your review</p>
-                <p className="text-sm text-muted-foreground">Reported by Distribution Partners. Confirm the final value or reject with a reason.</p>
+                <p className="text-sm text-muted-foreground">Reported by Clippers. Confirm the final value or reject with a reason.</p>
               </div>
               <Button asChild><Link to="/accommodation/bookings">Review bookings</Link></Button>
             </Card>
@@ -122,7 +122,7 @@ function Page() {
             : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <KpiCard label="Active accommodations" value={String(kpis.data!.active_accommodations)} />
-                <KpiCard label="Distribution Partners engaged" value={String(kpis.data!.partners_engaged)} hint="Saved, downloaded, created a link or booked" />
+                <KpiCard label="Clippers engaged" value={String(kpis.data!.partners_engaged)} hint="Saved, downloaded, created a link or booked" />
                 <KpiCard label="Unique clicks" value={Number(kpis.data!.unique_clicks).toLocaleString("en-IE")} hint="Bots excluded" />
                 <KpiCard label="Confirmed bookings" value={String(kpis.data!.confirmed_bookings)} hint="Confirmed and completed" />
                 <KpiCard label="Booking value generated" value={eur(kpis.data!.booking_value)} />
@@ -167,7 +167,7 @@ function Page() {
                     {partners.data!.map((p) => (
                       <li key={p.partner_id} className="flex flex-wrap items-start justify-between gap-4 p-5">
                         <div className="min-w-0">
-                          <p className="font-medium">{p.profile?.brand_name ?? "Distribution Partner"}</p>
+                          <p className="font-medium">{p.profile?.brand_name ?? "Clipper"}</p>
                           <p className="text-sm text-muted-foreground">
                             {p.profile ? distributionTypeLabel(p.profile.distribution_type) : ""}{p.profile?.reach_band ? ` · Reach ${REACH_LABEL[p.profile.reach_band]}` : ""}
                           </p>

@@ -96,7 +96,7 @@ function StatusChanger({ current, name, onSubmit, pending }: { current: Accommod
   const options = STATUSES.filter((s) => s !== current);
   const [next, setNext] = useState<AccommodationStatus>(current === "active" ? "paused" : options[0]!);
   return (
-    <NoteDialog title={`Change status of ${name}`} description={`Currently ${ACCOMMODATION_STATUS_LABEL[current]}. Pausing or moving to draft hides it from Distribution Partners.`}
+    <NoteDialog title={`Change status of ${name}`} description={`Currently ${ACCOMMODATION_STATUS_LABEL[current]}. Pausing or moving to draft hides it from Clippers.`}
       confirmLabel="Change status" pending={pending} onSubmit={(note) => onSubmit(next, note)}
       trigger={<Button size="sm" variant="outline">Change status</Button>}>
       <Field label="New status">

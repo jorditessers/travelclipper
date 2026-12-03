@@ -120,7 +120,7 @@ function Page() {
 
   return (
     <div className="space-y-10">
-      <PageHeader eyebrow="Distribution" title="Your Distribution Performance"
+      <PageHeader eyebrow="Clipper" title="Your clipper performance"
         description={profile.data ? SUBTITLE[profile.data.distribution_type] : "Discover stays and earn from the bookings you generate."}
         actions={
           <div className="flex rounded-full border border-border p-1" role="tablist" aria-label="Period">

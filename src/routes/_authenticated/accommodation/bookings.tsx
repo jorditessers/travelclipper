@@ -47,7 +47,7 @@ function Page() {
       const brands = new Map<string, string>();
       await Promise.all(ids.map(async (id) => {
         const { data: p } = await supabase.rpc("get_partner_public_profile", { _partner_id: id });
-        brands.set(id, p?.[0]?.brand_name ?? "Distribution Partner");
+        brands.set(id, p?.[0]?.brand_name ?? "Clipper");
       }));
       return data.map((b) => ({ ...b, brand: brands.get(b.partner_id)! })) as unknown as Row[];
     },
@@ -60,7 +60,7 @@ function Page() {
 
   return (
     <div className="space-y-10">
-      <PageHeader eyebrow="Accommodation" title="Bookings" description="Bookings attributed to Distribution Partners, with the commission snapshot taken at confirmation." actions={register} />
+      <PageHeader eyebrow="Accommodation" title="Bookings" description="Bookings attributed to Clippers, with the commission snapshot taken at confirmation." actions={register} />
       {q.isLoading ? <div className="space-y-3"><Skeleton className="h-40" /><Skeleton className="h-64" /></div>
         : q.error ? <EmptyState icon={BookOpen} title="Couldn't load bookings" description="We couldn't load this right now. Check your connection and try again."
             action={<Button variant="outline" onClick={() => q.refetch()}>Retry</Button>} />

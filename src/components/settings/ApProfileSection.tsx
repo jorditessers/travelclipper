@@ -68,7 +68,7 @@ export function ApProfileSection({ profile, ap, readOnly }: { profile: Profile |
   });
 
   return (
-    <SettingsSection id="profile" title="Profile" description="Your contact and business details. Distribution Partners never see your name or email."
+    <SettingsSection id="profile" title="Profile" description="Your contact and business details. Clippers never see your name or email."
       onSave={() => save.mutate()} saving={save.isPending} disabled={readOnly}>
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="First name"><TextInput value={f.first_name} maxLength={80} autoComplete="given-name" onChange={(e) => set("first_name", e.target.value)} /></Field>

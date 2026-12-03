@@ -81,7 +81,7 @@ function Page() {
               <div className="grid gap-4 md:grid-cols-3">
                 <KpiCard label="Stays published within 14 days" value={pct(o.h_acc_published_14d, o.h_acc_eligible)}
                   hint={`${o.h_acc_published_14d} of ${o.h_acc_eligible} stays (created 14+ days ago or already published)`} />
-                <KpiCard label="Distribution Partners with a link within 14 days" value={pct(o.h_dp_link_14d, o.h_dp_eligible)}
+                <KpiCard label="Clippers with a link within 14 days" value={pct(o.h_dp_link_14d, o.h_dp_eligible)}
                   hint={`${o.h_dp_link_14d} of ${o.h_dp_eligible} partners`} />
                 <KpiCard label="Partners with a confirmed booking" value={String(o.h_partners_with_confirmed)} hint="Confirmed or completed, at least one" />
               </div>
@@ -92,7 +92,7 @@ function Page() {
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <KpiCard label="Total users" value={String(o.users)} hint={`${o.admins} admin`} />
                 <KpiCard label="Accommodation Partners" value={String(o.accommodation_partners)} />
-                <KpiCard label="Distribution Partners" value={String(o.distribution_partners)} />
+                <KpiCard label="Clippers" value={String(o.distribution_partners)} />
                 <KpiCard label="Accommodations" value={String(o.accommodations)} />
                 <KpiCard label="Tracking links" value={String(o.links)} hint={`${o.active_links} active`} />
                 <KpiCard label="Unique clicks" value={Number(o.unique_clicks).toLocaleString("en-IE")} hint="Bots excluded" />
@@ -102,7 +102,7 @@ function Page() {
                 <KpiCard label="Platform revenue" value={eur(o.platform_revenue)} hint="Confirmed + completed" />
               </div>
               <div className="grid gap-4 md:grid-cols-3">
-                <Breakdown title="Distribution Partners by type" items={Object.entries(o.dp_by_type).map(([k, v]) => [distributionTypeLabel(k as DistributionType), v])} />
+                <Breakdown title="Clippers by type" items={Object.entries(o.dp_by_type).map(([k, v]) => [distributionTypeLabel(k as DistributionType), v])} />
                 <Breakdown title="Accommodations by status" items={Object.entries(o.accommodations_by_status).map(([k, v]) => [ACCOMMODATION_STATUS_LABEL[k as AccommodationStatus] ?? k, v])} />
                 <Breakdown title="Bookings by status" items={Object.entries(o.bookings_by_status).map(([k, v]) => [BOOKING_LABEL[k] ?? k, v])} />
               </div>

@@ -82,7 +82,7 @@ const TIPS: Record<string, { subject: string; heading: string; paragraphs: strin
     subject: "3 things that make partners pick your stay",
     heading: "What makes partners pick a stay",
     paragraphs: [
-      "Distribution partners scroll through a lot of stays. The ones they pick to share usually have three things in common:",
+      "Clippers scroll through a lot of stays. The ones they pick to share usually have three things in common:",
       "1. Photos that sell the feeling. Start with your best shot as the cover. Mix wide views with details: the terrace at sunset, breakfast, the view from bed. At least 8 photos works best.",
       "2. A description in your own voice. Who is your stay perfect for? Couples, families, remote workers? Partners need to know straight away whether it fits their audience.",
       "3. A clear commission. Most stays on Holiday Clippers offer a pool of 8–12%. That's less than the roughly 15% you pay on Airbnb or Booking.com, and you only pay on bookings that actually happen.",
@@ -171,7 +171,7 @@ async function buildEmails(row: OutboxRow): Promise<Email[]> {
         paragraphs: [
           hi,
           "Thanks for joining Holiday Clippers. Your accommodation partner account is set up.",
-          "Next step: add your first stay with photos, a description and your commission. When it's complete, submit it for review. We check every stay personally before distribution partners can see it, and we'll email you as soon as it's live.",
+          "Next step: add your first stay with photos, a description and your commission. When it's complete, submit it for review. We check every stay personally before clippers can see it, and we'll email you as soon as it's live.",
         ],
         button: { label: "Add your first stay", url: `${site}/accommodation/accommodations` },
       });
@@ -180,7 +180,7 @@ async function buildEmails(row: OutboxRow): Promise<Email[]> {
         heading: "Your account is ready",
         paragraphs: [
           hi,
-          "Thanks for joining Holiday Clippers. Your distribution partner account is set up.",
+          "Thanks for joining Holiday Clippers. Your clipper account is set up.",
           "Browse the stays, save the ones that suit your audience and create a tracking link to share. Every booking that comes through your link earns you commission. Add your payout details in Settings so we can pay you out.",
         ],
         button: { label: "Browse stays", url: `${site}/distribution/discover` },
@@ -189,7 +189,7 @@ async function buildEmails(row: OutboxRow): Promise<Email[]> {
     const who = [u.name, u.company].filter(Boolean).join(" · ") || u.email;
     push(await adminEmails(), `New ${u.role === "accommodation_partner" ? "accommodation" : "distribution"} partner: ${who}`, {
       heading: "A new partner joined",
-      paragraphs: [`${who} (${u.email}) just finished signing up as ${u.role === "accommodation_partner" ? "an accommodation partner" : "a distribution partner"}.`],
+      paragraphs: [`${who} (${u.email}) just finished signing up as ${u.role === "accommodation_partner" ? "an accommodation partner" : "a clipper"}.`],
       button: { label: "View in admin", url: `${site}/admin/users` },
     });
     return out;
@@ -222,7 +222,7 @@ async function buildEmails(row: OutboxRow): Promise<Email[]> {
 
     if (row.kind === "booking_reported") {
       const { data: dp } = await supabaseAdmin.from("distribution_partner_profiles").select("brand_name").eq("user_id", b.partner_id).maybeSingle();
-      const partner = dp?.brand_name ?? "A distribution partner";
+      const partner = dp?.brand_name ?? "A clipper";
       push([u.email], `Please confirm a booking for ${stay.name}`, {
         heading: "A booking is waiting for you",
         paragraphs: [
@@ -293,7 +293,7 @@ async function buildEmails(row: OutboxRow): Promise<Email[]> {
       paragraphs: [
         hi,
         `Thanks for submitting ${acc.name}. It's now pending review.`,
-        "We check every stay before it goes live, to keep the quality high for distribution partners. This usually takes 1–3 working days. You'll get an email as soon as it's approved, or if we need anything else from you.",
+        "We check every stay before it goes live, to keep the quality high for clippers. This usually takes 1–3 working days. You'll get an email as soon as it's approved, or if we need anything else from you.",
       ],
       button: { label: "View your stay", url: stayUrl },
     });
@@ -307,7 +307,7 @@ async function buildEmails(row: OutboxRow): Promise<Email[]> {
       heading: "Your stay is approved",
       paragraphs: [
         hi,
-        `Good news: ${acc.name} is approved and live. Distribution partners can now find it, share it with their audience and send you bookings.`,
+        `Good news: ${acc.name} is approved and live. Clippers can now find it, share it with their audience and send you bookings.`,
         "Keep your photos, prices and availability up to date so partners can promote it with confidence.",
       ],
       button: { label: "View your stay", url: stayUrl },

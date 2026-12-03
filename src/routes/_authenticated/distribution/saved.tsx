@@ -46,7 +46,7 @@ function Page() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Distribution" title="Saved" description="Stays you've shortlisted to promote." />
+      <PageHeader eyebrow="Clipper" title="Saved" description="Stays you've shortlisted to promote." />
       {(q.isLoading || platform.isLoading) && <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-96" />)}</div>}
       {(q.error || platform.error) && <EmptyState icon={Bookmark} title="Couldn't load your saved stays" description="We couldn't load this right now. Check your connection and try again."
         action={<Button variant="outline" onClick={() => { platform.refetch(); q.refetch(); }}>Retry</Button>} />}

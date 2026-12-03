@@ -22,7 +22,7 @@ const STEPS: Step[] = [
     body: "Finca Es Garrover is live, but without a commission pool no partner can see it. Choose 12% and save. The calculator shows how a booking splits between partner and platform.",
     href: (id) => `/accommodation/accommodations/${id}?tab=commission` },
   { chapter: 2, side: "accommodation", title: "Make content available",
-    body: "One photo is still private. Switch it on so Distribution Partners can download and use it under the accommodation's terms.",
+    body: "One photo is still private. Switch it on so Clippers can download and use it under the accommodation's terms.",
     href: (id) => `/accommodation/accommodations/${id}?tab=content` },
   { chapter: 3, side: "distribution", title: "A partner discovers the stay",
     body: "Lena Wanders, a travel creator, only sees stays that carry commission. Finca Es Garrover now appears under Recommended for you, matched on her niches and markets.",
@@ -106,7 +106,7 @@ function DemoInner({ side }: { side: DemoSide }) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b bg-mist/70 px-4 py-2 text-[12.5px] md:px-8">
         <span className="font-medium">Demo mode</span>
         <span className="text-muted-foreground">
-          Viewing as {side === "accommodation" ? "Accommodation Partner · Casa Serena Villas" : "Distribution Partner · Lena Wanders"}. Read-only except the tour steps.
+          Viewing as {side === "accommodation" ? "Accommodation Partner · Casa Serena Villas" : "Clipper · Lena Wanders"}. Read-only except the tour steps.
         </span>
         <div className="ml-auto flex flex-wrap items-center gap-1">
           <Button size="sm" variant="ghost" className="h-7 px-2.5 text-[12.5px]" onClick={switchSide} disabled={switching}>Switch side</Button>
@@ -120,7 +120,7 @@ function DemoInner({ side }: { side: DemoSide }) {
       {tour.open && step && (
         <div role="dialog" aria-label="Demo tour" className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border bg-background p-5 shadow-xl">
           <div className="flex items-center justify-between">
-            <p className="eyebrow text-sage">Step {step.chapter} of {TOTAL_CHAPTERS} · {step.side === "accommodation" ? "Accommodation" : "Distribution"}</p>
+            <p className="eyebrow text-sage">Step {step.chapter} of {TOTAL_CHAPTERS} · {step.side === "accommodation" ? "Accommodation" : "Clipper"}</p>
             <button aria-label="Skip tour" className="text-muted-foreground hover:text-foreground" onClick={() => setTour({ ...tour, open: false })}>
               <X className="size-4" />
             </button>
@@ -170,7 +170,7 @@ function DemoFlowDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
       line: "Supplies the stay and content, sets the commission pool.", amount: b ? `Receives ${eur(b.booking_value)} · pays ${eur(b.commission_total)} (${Number(b.commission_pool_pct ?? 0)}%)` : null },
     { label: "Platform", name: "Holiday Clippers",
       line: "Infrastructure: listings, content, tracking and attribution.", amount: b ? `Keeps ${eur(b.platform_commission)}` : null },
-    { label: "Distribution Partner", name: b?.partner_brand ?? "The partner",
+    { label: "Clipper", name: b?.partner_brand ?? "The partner",
       line: "Brings the audience and the trust.", amount: b ? `Earns ${eur(b.partner_commission)}` : null },
     { label: "Traveler", name: "Books directly",
       line: "Pays the accommodation; not a platform user.", amount: b ? `Pays ${eur(b.booking_value)}` : null },

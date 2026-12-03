@@ -24,7 +24,7 @@ export function SiteHeader() {
     me.data?.primaryRole === "accommodation_partner"
       ? "Accommodation"
       : me.data?.primaryRole === "distribution_partner"
-        ? "Distribution"
+        ? "Clipper"
         : null;
 
   return (
@@ -35,7 +35,7 @@ export function SiteHeader() {
           {/* Always visible, signed in or not, so everyone can find the explanation and the FAQ. */}
           <Link to="/how-it-works" className="transition hover:text-ink" activeProps={{ className: "text-ink" }} activeOptions={{ includeHash: false }}>How it works</Link>
           {!user && <Link to="/how-it-works" hash="accommodations" className="transition hover:text-ink">For accommodations</Link>}
-          {!user && <Link to="/how-it-works" hash="partners" className="transition hover:text-ink">For creators</Link>}
+          {!user && <Link to="/how-it-works" hash="partners" className="transition hover:text-ink">For clippers</Link>}
           <Link to="/how-it-works" hash="faq" className="transition hover:text-ink">FAQ</Link>
           {user && (
             <Link to="/dashboard" className="transition hover:text-ink" activeProps={{ className: "text-ink" }}>

@@ -15,7 +15,7 @@ export function ExcludeDemoToggle({ value, onChange }: { value: boolean; onChang
 }
 
 export const REACH_LABEL: Record<string, string> = { lt_1k: "<1k", "1k_10k": "1k–10k", "10k_50k": "10k–50k", "50k_250k": "50k–250k", "250k_plus": "250k+" };
-export const ROLE_TEXT: Record<string, string> = { accommodation_partner: "Accommodation Partner", distribution_partner: "Distribution Partner", admin: "Admin" };
+export const ROLE_TEXT: Record<string, string> = { accommodation_partner: "Accommodation Partner", distribution_partner: "Clipper", admin: "Admin" };
 export const fmtDate = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—");
 
 /** Dialog that asks for a required note (min 3 chars) plus optional extra fields before running an admin change. */

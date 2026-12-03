@@ -111,7 +111,7 @@ export function CampaignsSection({ accommodationId, standardPct, partnerShare }:
               onChange={(e) => setDraft({ ...draft, description: e.target.value })} placeholder="Extra commission for stays in September." />
           </Field>
           {draft.pct && !Number.isNaN(Number(draft.pct.replace(",", "."))) && (
-            <p className="text-sm">Distribution Partners earn <span className="font-medium">{earn(Number(draft.pct.replace(",", ".")))}%</span> during this campaign.</p>
+            <p className="text-sm">Clippers earn <span className="font-medium">{earn(Number(draft.pct.replace(",", ".")))}%</span> during this campaign.</p>
           )}
           <div className="flex gap-2">
             <Button onClick={() => save.mutate(draft)} disabled={save.isPending}>{save.isPending ? "Saving…" : draft.id ? "Save changes" : "Create campaign"}</Button>

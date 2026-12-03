@@ -40,7 +40,7 @@ export const NAV: Record<AppRole, NavItem[]> = {
     { title: "Users", to: "/admin/users", icon: Users },
     { title: "Accommodations", to: "/admin/accommodations", icon: Building2 },
     { title: "Bookings", to: "/admin/bookings", icon: BookOpen },
-    { title: "Distribution Partners", to: "/admin/partners", icon: Megaphone },
+    { title: "Clippers", to: "/admin/partners", icon: Megaphone },
     { title: "KPI insights", to: "/admin/insights", icon: Sparkles },
     { title: "Audit log", to: "/admin/audit", icon: History },
     { title: "Settings", to: "/admin/settings", icon: Settings },
@@ -49,6 +49,6 @@ export const NAV: Record<AppRole, NavItem[]> = {
 
 export const ROLE_LABEL: Record<AppRole, string> = {
   accommodation_partner: "Accommodation Partner",
-  distribution_partner: "Distribution Partner",
+  distribution_partner: "Clipper",
   admin: "Admin",
 };

@@ -58,7 +58,7 @@ function Page() {
       <div className="flex flex-wrap gap-3">
         <TextInput placeholder="Search name, email or company" value={term} onChange={(e) => setTerm(e.target.value)} className="max-w-xs" />
         <NativeSelect aria-label="Role" className="w-auto" value={role} onChange={(e) => setRole(e.target.value)}
-          options={[{ value: "", label: "All roles" }, { value: "accommodation_partner", label: "Accommodation Partner" }, { value: "distribution_partner", label: "Distribution Partner" }, { value: "admin", label: "Admin" }, { value: "none", label: "No role yet" }]} />
+          options={[{ value: "", label: "All roles" }, { value: "accommodation_partner", label: "Accommodation Partner" }, { value: "distribution_partner", label: "Clipper" }, { value: "admin", label: "Admin" }, { value: "none", label: "No role yet" }]} />
       </div>
       {q.isLoading ? <Skeleton className="h-72" />
         : q.error ? <EmptyState icon={Users} title="Couldn't load users" description="We couldn't load this right now. Check your connection and try again." action={<Button variant="outline" onClick={() => q.refetch()}>Retry</Button>} />

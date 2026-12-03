@@ -37,7 +37,7 @@ function Page() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Distribution" title="Bookings" description="Bookings you generated. You earn commission once the property confirms." actions={report} />
+      <PageHeader eyebrow="Clipper" title="Bookings" description="Bookings you generated. You earn commission once the property confirms." actions={report} />
       {q.isLoading ? <div className="space-y-3"><Skeleton className="h-24" /><Skeleton className="h-64" /></div>
         : q.error ? <EmptyState icon={BookOpen} title="Couldn't load your bookings" description="We couldn't load this right now. Check your connection and try again."
             action={<Button variant="outline" onClick={() => q.refetch()}>Retry</Button>} />
