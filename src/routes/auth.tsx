@@ -156,7 +156,7 @@ function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream text-ink">
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-cream text-ink">
       <div className="mx-auto w-full max-w-6xl px-6 py-6">
         <Brand />
       </div>
